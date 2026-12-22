@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="8PrSKquwE4B6llGZA7Sz3y">
+<head data-page-node-id="PCu0fq03vBrObIYagXOI8M">
+<meta charset="UTF-8" data-page-node-id="rI6pAvQx4tTXwAqvNS9jvB" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="sHGE6DOrPWEEu1qsAQ2XDU" />
+<title>Fi Fi · 视觉设计作品集</title>
+<!--
+  说明：本站为 Fi Fi 个人作品集预览。
+  已替换：精选作品区已使用真实项目图片（images/ 目录）。
+  已替换：首屏鼠标跟随图片已使用真实作品图（images/trail-*.jpg）。
+  二级页：点击精选作品直接跳转 project.html?id=XX（独立页面，可分享、可前进后退），
+         采用「顶部品牌区 → ① PC 端非对称错落网格 → ② 移动端等距栅格矩阵」分区布局。
+  数据维护：所有项目数据（projectData / pcLayout / mobileSlots / 渲染逻辑）统一在 projects.js，
+            index.html 仅负责首屏与精选作品瀑布流。
+  项目数据填写说明（见 projects.js 的 projectData）：
+  - pc：长度 10 的数组，下标对应 PC 板块格位顺序 [活动弹窗,功能面板,礼物选择,小图,中图,中央主视觉大图,小图,信件编辑,礼物打包,数据看板]，填 null 即留占位格。
+  - mobile：长度 10 的数组，按移动端 2×5 格位顺序填入，填 null 即留占位格。
+  - accents：装饰点缀的 4 个标签。
+  1) 草绿色简介：搜索下方 .bio 的文本内容，改为你的能力/风格/电话/邮箱。
+  2) 精选作品图：修改 JS 中的 projImages 数组（images/work-*.jpg）。
+  3) 项目详情：在 projects.js 的 projectData 数组中按上述 pc/mobile 格位顺序补充每个项目的截图。
+  4) 首屏跟随图片：修改 JS 中的 trailImages 数组（images/trail-*.jpg）。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" data-page-node-id="riUgUBtjhcOhNj3gU6rdPd" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-page-node-id="BfP3N87si3flEHMWDmHhj5" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" data-page-node-id="5w0cWNrE3Ll64kDudbLuhD" />
+<style>
+  :root{
+    --bg:#0E0E10;
+    --fg:#F5F5F5;
+    --muted:#8A8A8A;
+    --green:#8BC34A;
+    --gap:3px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'Inter','Noto Sans SC',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;}
+  .topbar{
+    position:absolute;top:0;left:0;right:0;z-index:30;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:30px 40px;font-size:13px;letter-spacing:.18em;
+  }
+  .topbar .wm{font-weight:700;letter-spacing:.28em;}
+  .topbar .tag{color:var(--muted);}
+
+  .hero-center{
+    position:absolute;inset:0;z-index:20;pointer-events:none;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:0 24px;
+  }
+  .name{
+    font-size:clamp(72px,17vw,220px);
+    font-weight:800;letter-spacing:-.02em;line-height:.92;
+    color:var(--fg);
+  }
+  .bio{
+    margin-top:30px;max-width:560px;
+    color:var(--green);font-size:14px;line-height:1.8;font-weight:400;
+  }
+  .scrollhint{
+    position:absolute;bottom:34px;left:0;right:0;z-index:20;
+    text-align:center;color:#5A5A5A;font-size:12px;letter-spacing:.22em;
+  }
+
+  /* mouse-follow trail images */
+  #trail{position:absolute;inset:0;z-index:10;pointer-events:none;overflow:hidden;}
+  .tile{
+    position:absolute;width:200px;height:260px;border-radius:0;
+    opacity:0;transform:translate(-50%,-50%) scale(.9);
+    transition:opacity 1.3s ease,transform 1.3s ease;
+    will-change:opacity,transform;box-shadow:0 20px 60px rgba(0,0,0,.45);
+  }
+
+  /* ---------- WORKS (masonry waterfall) ---------- */
+  .works{padding:80px 24px 110px;}
+  .works-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:30px;
+  }
+  .works-head h2{font-size:14px;font-weight:600;letter-spacing:.22em;}
+  .works-head span{color:var(--muted);font-size:13px;letter-spacing:.05em;}
+
+  .masonry{column-count:3;column-gap:var(--gap);}
+  .item{
+    position:relative;break-inside:avoid;margin-bottom:var(--gap);
+    width:100%;display:block;border-radius:0;overflow:hidden;
+    transition:filter .4s ease,transform .4s ease;
+  }
+  .item img{width:100%;height:auto;display:block;}
+  .item:hover{filter:brightness(1.12);}
+  .item .num{
+    position:absolute;left:14px;bottom:12px;
+    color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.12em;
+    mix-blend-mode:difference;
+  }
+
+  /* footer */
+  .foot{
+    padding:60px 40px 70px;border-top:1px solid rgba(255,255,255,.06);
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;
+  }
+  .foot .fname{font-size:28px;font-weight:800;letter-spacing:-.01em;}
+  .foot .fcontact{color:var(--muted);font-size:14px;line-height:1.8;text-align:right;}
+  .foot .fcontact a{color:var(--green);text-decoration:none;}
+
+  @media (max-width:900px){
+    .masonry{column-count:2;}
+    .topbar{padding:24px;}
+  }
+  @media (max-width:560px){
+    .masonry{column-count:1;}
+    .bio{font-size:13px;}
+    .foot{flex-direction:column;align-items:flex-start;}
+    .foot .fcontact{text-align:left;}
+  }
+</style>
+</head>
+<body data-page-node-id="n1hoSFn0Hc5OlTEceg4x3Z">
+
+  <section class="hero" data-page-node-id="rCTpXDo76vynkkxhf5yQUh">
+    <div class="topbar" data-page-node-id="DZLUuADe5nE4v6m1hysTyk">
+      <div class="wm" data-page-node-id="x8Si9hi0DMUdtAtFJWbwD7">FI FI</div>
+      <div class="tag" data-page-node-id="HFDdOHlhsTecUOpAWpmpTj">视觉设计 · 作品集 2026</div>
+    </div>
+
+    <div id="trail" data-page-node-id="0P1vLs0zPsaFX1mC9SVoUH"></div>
+
+    <div class="hero-center" data-page-node-id="NCoi4kIb6FOJBSSDPSMtC7">
+      <div class="name" data-page-node-id="N88XVCwNeFBpZYQ97moDL1">Fi Fi</div>
+      <p class="bio" data-page-node-id="XkmLjmVzbO1FO0sqX6w4DL">我是 Fi Fi，一名专注品牌与数字体验的视觉设计师。擅长以克制的排版与强烈留白构建高级感界面，风格干净、克制、富有呼吸感。当前接受自由合作与全职机会。电话 +86 138-0000-0000 · 邮箱 hi@fifi.design</p>
+    </div>
+
+    <div class="scrollhint" data-page-node-id="P43dWzOkFDGySt72gw0r0B">↓ 向下滚动 · 浏览项目</div>
+  </section>
+
+  <section class="works" data-page-node-id="eC9OGHxYbjtTZnfxzkZ0Jv">
+    <div class="works-head" data-page-node-id="hQWdV5lnZeSDRj9eWn7B03">
+      <h2 data-page-node-id="zXXLEyYTcEHSFUaxlCn4xs">精选作品</h2>
+      <span data-page-node-id="DP54QeyQGoEeUoxlPohLHL">Selected Work · 2021—2026</span>
+    </div>
+    <div class="masonry" id="masonry" data-page-node-id="PKSRaorPdETHpnbqvaPUVN"></div>
+  </section>
+
+  <footer class="foot" data-page-node-id="Cnm2NOTq7HhSGxEtxeb4IN">
+    <div class="fname" data-page-node-id="e0xKCqZrTmPuEu23Kd04it">Fi Fi</div>
+    <div class="fcontact" data-page-node-id="ZojAekhAKXnIxT46ZdOXYt">
+      视觉设计师 / 品牌 &amp; 数字体验<br data-page-node-id="MnWtbOicy13RD35TL1fKov"/>
+      电话 +86 138-0000-0000<br data-page-node-id="906sMs9T6loWvh76iXGzqt"/>
+      邮箱 <a href="mailto:hi@fifi.design" data-page-node-id="Uqy4ktEIExTw0DIRDWrsgO">hi@fifi.design</a>
+    </div>
+  </footer>
+
+<script>
+  /* ===== 首屏：鼠标跟随，不同图片依次出现又消失 ===== */
+  const trail = document.getElementById('trail');
+  const trailImages = [
+    'images/trail-01.jpg',
+    'images/trail-02.jpg',
+    'images/trail-03.jpg',
+    'images/trail-04.jpg',
+    'images/trail-05.jpg',
+    'images/trail-06.jpg',
+    'images/trail-07.jpg',
+    'images/trail-08.jpg'
+  ];
+  let tIdx = 0, lastSpawn = 0;
+  window.addEventListener('mousemove', (e) => {
+    const now = performance.now();
+    if (now - lastSpawn < 110) return;   // 控制出现频率
+    lastSpawn = now;
+
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.style.backgroundImage = 'url(' + trailImages[tIdx % trailImages.length] + ')';
+    tile.style.backgroundSize = 'cover';
+    tile.style.backgroundPosition = 'center';
+    tIdx++;
+    const ox = (Math.random() * 80 - 40);
+    const oy = (Math.random() * 80 - 40);
+    const rot = (Math.random() * 16 - 8);
+    tile.style.left = (e.clientX + ox) + 'px';
+    tile.style.top  = (e.clientY + oy) + 'px';
+    trail.appendChild(tile);
+
+    requestAnimationFrame(() => { tile.style.opacity = '.82'; });
+    setTimeout(() => {
+      tile.style.opacity = '0';
+      tile.style.transform = 'translate(-50%,-50%) scale(.88) rotate(0deg)';
+    }, 70);
+    setTimeout(() => { tile.remove(); }, 1500);
+  });
+
+  /* ===== 项目瀑布流（无圆角 · 极窄空隙）===== */
+  const masonry = document.getElementById('masonry');
+  const projImages = [
+    'images/work-01.jpg',
+    'images/work-02.jpg',
+    'images/work-03.jpg',
+    'images/work-04.jpg',
+    'images/work-05.jpg',
+    'images/work-06.jpg',
+    'images/work-07.jpg',
+    'images/work-08.jpg',
+    'images/work-09.jpg',
+    'images/work-10.png',
+    'images/work-11.webp',
+    'images/work-12.jpg',
+    'images/work-13.png',
+    'images/work-14.jpg',
+    'images/work-15.jpg',
+    'images/work-16.png',
+    'images/work-17.png',
+    'images/work-18.png',
+    'images/work-19.png',
+    'images/work-20.png',
+    'images/work-21.png',
+    'images/work-22.png',
+    'images/work-23.png',
+    'images/work-24.png',
+    'images/work-25.png',
+    'images/work-26.png',
+    'images/work-27.png',
+    'images/work-28.png',
+    'images/work-29.png',
+    'images/case-01/cover.jpg'
+  ];
+
+  // 跳转覆盖：编号 -> 自定义详情页（其余走 project.html?id=NN）
+  const projLinks = { 30: 'case.html' };
+
+  projImages.forEach((src, i) => {
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.style.cursor = 'pointer';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'Fi Fi 精选作品 ' + String(i + 1).padStart(2, '0');
+    img.loading = 'lazy';
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = String(i + 1).padStart(2, '0');
+    item.appendChild(img);
+    item.appendChild(num);
+    item.addEventListener('click', () => {
+      const n = i + 1;
+      location.href = projLinks[n] || ('project.html?id=' + String(n).padStart(2,'0'));
+    });
+    masonry.appendChild(item);
+  });
+</script>
+</body>
+</html>

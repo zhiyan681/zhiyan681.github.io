@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fi Fi · 项目详情</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0E0E10;
+    --fg:#F5F5F5;
+    --muted:#8A8A8A;
+    --green:#8BC34A;
+    --line:rgba(255,255,255,.08);
+    --gap:3px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:'Inter','Noto Sans SC',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+
+  /* 顶部栏 */
+  .p-top{
+    position:sticky;top:0;z-index:30;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:24px 40px;border-bottom:1px solid rgba(255,255,255,.06);
+    background:rgba(14,14,16,.86);backdrop-filter:blur(10px);
+  }
+  .p-brand{font-weight:700;letter-spacing:.28em;font-size:14px;color:var(--fg);text-decoration:none;}
+  .p-back{color:var(--muted);font-size:13px;letter-spacing:.05em;text-decoration:none;transition:color .2s ease;}
+  .p-back:hover{color:var(--fg);}
+
+  /* 详情主体 */
+  .p-detail{max-width:1600px;margin:0 auto;padding:56px 40px 90px;}
+
+  /* 通用分区 */
+  .sec{margin-top:72px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;flex-wrap:wrap;}
+  .sec-no{color:var(--green);font-size:12px;letter-spacing:.22em;font-weight:600;}
+  .sec-title{font-size:13px;font-weight:600;letter-spacing:.18em;color:var(--fg);text-transform:uppercase;}
+  .sec-note{color:var(--muted);font-size:12px;margin-left:auto;letter-spacing:.04em;}
+
+  /* 叙述文字块 */
+  .narr .narr-label{color:var(--green);font-size:12px;letter-spacing:.18em;margin-bottom:14px;text-transform:uppercase;}
+  .narr p{color:var(--muted);font-size:14px;line-height:1.95;margin-bottom:14px;max-width:640px;}
+  .narr p:last-child{margin-bottom:0;}
+
+  /* 双栏：文字 + 媒体 */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;}
+  .col-media{border:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;display:flex;}
+  .col-media .ph{width:100%;}
+  .col-media img{width:100%;height:auto;display:block;}
+
+  /* 1. 顶部项目介绍 / Hero */
+  .intro{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch;}
+  .intro-left{border:1px solid var(--line);background:rgba(255,255,255,.02);padding:40px 38px;display:flex;flex-direction:column;justify-content:center;}
+  .intro-kicker{color:var(--green);font-size:12px;letter-spacing:.22em;margin-bottom:16px;}
+  .intro-title{font-size:36px;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin-bottom:20px;}
+  .intro-desc{color:var(--muted);font-size:14px;line-height:1.95;max-width:560px;}
+  .intro-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;}
+  .intro-tags span{font-size:12px;color:#E8C9D2;border:1px solid rgba(234,167,178,.28);background:rgba(234,167,178,.08);padding:5px 11px;}
+  .intro-right{border:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.02);display:flex;}
+  .intro-right .ph{width:100%;}
+  .intro-right img{width:100%;height:auto;display:block;}
+
+  /* 2. 联动元素 —— 正方形 3D 图标网格 */
+  .elem-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:6px;}
+  .elem-cell{overflow:hidden;}
+  .elem-cell img{width:100%;height:auto;display:block;border-radius:0;}
+  .elem-cell .ph{width:100%;aspect-ratio:1/1;}
+  .elem-cell span{display:block;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.1em;padding-top:10px;}
+
+  .keys{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 26px;}
+  .key-card{border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);padding:10px 16px;font-size:13px;color:var(--fg);letter-spacing:.04em;}
+
+  /* 网格占位（情绪板 / 过程稿 / 落地） */
+  .mood{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap);}
+  .process{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);}
+  .cell{border:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.02);}
+  .cell .ph{width:100%;aspect-ratio:4/3;}
+  .cell img{width:100%;height:auto;display:block;}
+
+  /* 4. 关键视觉定稿 KV */
+  .kv{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--gap);}
+  .kv-main{border:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.02);display:flex;}
+  .kv-main .ph{width:100%;aspect-ratio:4/3;}
+  .kv-main img{width:100%;height:auto;display:block;}
+  .kv-list{display:flex;flex-direction:column;gap:var(--gap);}
+  .kv-cap{border:1px solid var(--line);background:rgba(255,255,255,.02);padding:14px;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;}
+  .kv-cap .ph{width:96px;aspect-ratio:4/3;}
+  .kv-cap img{width:96px;height:auto;display:block;}
+  .kv-cap .t{font-size:13px;line-height:1.6;}
+  .kv-cap .t b{color:var(--fg);font-weight:600;display:block;margin-bottom:3px;}
+  .kv-cap .t span{color:var(--muted);font-size:12px;}
+
+  /* 5. 落地应用 */
+  .app-sub{font-size:12px;letter-spacing:.18em;color:var(--muted);margin:28px 0 14px;text-transform:uppercase;}
+  .app-sub:first-child{margin-top:0;}
+  /* 瀑布流（与首页一致：column-count + break-inside:avoid，图片按原始比例不裁切） */
+  .mflow{column-gap:var(--gap);}
+  .mflow-5{column-count:5;}
+  .mflow .cell{break-inside:avoid;margin-bottom:var(--gap);border:none;background:none;}
+  .mflow .cell img{width:100%;height:auto;display:block;border-radius:0;}
+  .mflow .cell .ph{width:100%;aspect-ratio:4/3;}
+
+  /* 6. 设计复盘 */
+  .ref-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start;}
+  .ref-card{border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);padding:22px 20px;}
+  .ref-card b{display:block;color:var(--green);font-size:12px;letter-spacing:.12em;margin-bottom:12px;}
+  .ref-card span{color:var(--muted);font-size:13px;line-height:1.8;}
+
+  /* ③ 探索过程（放大、带方向说明） */
+  .explore-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px;}
+  .explore-item{}
+  .explore-item .cell{border:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.02);}
+  .explore-item .cell .ph{width:100%;aspect-ratio:4/3;}
+  .explore-item .cell img{width:100%;height:auto;display:block;}
+  .explore-meta{padding-top:12px;}
+  .explore-meta b{display:block;color:var(--fg);font-size:14px;font-weight:600;margin-bottom:5px;}
+  .explore-meta span{color:var(--muted);font-size:12px;line-height:1.7;}
+
+  /* ⑥ 复盘数据占位 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .stat{border:1px solid var(--line);background:rgba(255,255,255,.02);padding:24px 22px;}
+  .stat b{display:block;font-size:32px;font-weight:800;color:var(--green);letter-spacing:-.01em;margin-bottom:10px;}
+  .stat span{color:var(--muted);font-size:12px;letter-spacing:.04em;}
+
+  /* 排版占位块（只排版本不加载图片时使用） */
+  .ph{display:flex;align-items:center;justify-content:center;color:var(--muted);
+    font-size:12px;letter-spacing:.04em;text-align:center;padding:12px;
+    border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.03);}
+  .ph-hero{aspect-ratio:4/3;}
+  .ph-kv{aspect-ratio:4/3;}
+  .ph-cap{aspect-ratio:4/3;}
+
+  /* footer */
+  .foot{
+    padding:60px 40px 70px;border-top:1px solid rgba(255,255,255,.06);
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;
+  }
+  .foot .fname{font-size:28px;font-weight:800;letter-spacing:-.01em;}
+  .foot .fcontact{color:var(--muted);font-size:14px;line-height:1.8;text-align:right;}
+  .foot .fcontact a{color:var(--green);text-decoration:none;}
+
+  @media (max-width:1100px){
+    .mood{grid-template-columns:repeat(4,1fr);}
+    .grid4{grid-template-columns:repeat(3,1fr);}
+    .mflow-5{column-count:4;}
+    .elem-grid{grid-template-columns:repeat(4,1fr);}
+  }
+  @media (max-width:900px){
+    .p-detail{padding:40px 24px 70px;}
+    .intro,.split,.kv{grid-template-columns:1fr;}
+    .mood{grid-template-columns:repeat(3,1fr);}
+    .grid4{grid-template-columns:repeat(2,1fr);}
+    .mflow-5{column-count:3;}
+    .explore-grid{grid-template-columns:repeat(2,1fr);}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .ref-cards{grid-template-columns:1fr;}
+    .intro-title{font-size:28px;}
+    .intro-left{padding:30px 26px;}
+  }
+  @media (max-width:560px){
+    .p-top{padding:18px 20px;}
+    .p-detail{padding:28px 18px 60px;}
+    .kv-cap{grid-template-columns:72px 1fr;gap:10px;padding:10px;}
+    .kv-cap .ph{width:72px;}
+    .kv-cap img{width:72px;}
+    .mood,.grid4{grid-template-columns:repeat(2,1fr);}
+    .mflow-5{column-count:2;}
+    .elem-grid{grid-template-columns:repeat(3,1fr);gap:12px;}
+    .explore-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="p-top">
+    <a class="p-brand" href="index.html">FI FI</a>
+    <a class="p-back" href="index.html">← 返回作品集</a>
+  </header>
+
+  <main class="p-detail" id="detail"></main>
+
+  <footer class="foot">
+    <div class="fname">Fi Fi</div>
+    <div class="fcontact">
+      视觉设计师 / 品牌 &amp; 数字体验<br/>
+      电话 +86 138-0000-0000<br/>
+      邮箱 <a href="mailto:hi@fifi.design">hi@fifi.design</a>
+    </div>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script>
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      const data = getProjectById(id);
+      const root = document.getElementById('detail');
+      if(data){ document.title = 'Fi Fi · ' + data.title; }
+      renderProjectDetail(root, data);
+    })();
+  </script>
+</body>
+</html>

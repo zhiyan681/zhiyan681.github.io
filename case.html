@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="YHu0cWdCDLaDGmJ4znPzXx">
+<head data-page-node-id="DcE4hjQBzalZbm0OttVQg8">
+<meta charset="UTF-8" data-page-node-id="OHxFnReOAZpaX2h8yMSKvR" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="r8loaurk2zJzCrdRTN1vZS" />
+<title>Fi Fi · Personal Center 会员套餐精简展示页</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-page-node-id="lGMezwaFxEmv0Tux5oELJC" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-page-node-id="WvbiIS5kuiXWdqngpPcDeZ" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" data-page-node-id="BOr66p9IP2QdFqoYjO6FLV" />
+<style>
+  :root{
+    --bg:#0E0E10;
+    --fg:#F5F5F5;
+    --muted:#8A8A8A;
+    --green:#8BC34A;
+    --mint:#7FD8C4;
+    --orange:#E8A15C;
+    --red:#E87C6C;
+    --line:rgba(255,255,255,.08);
+    --gap:3px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:'Inter','Noto Sans SC',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+
+  /* 顶部栏（与详情页一致） */
+  .p-top{
+    position:sticky;top:0;z-index:30;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:24px 40px;border-bottom:1px solid rgba(255,255,255,.06);
+    background:rgba(14,14,16,.86);backdrop-filter:blur(10px);
+  }
+  .p-brand{font-weight:700;letter-spacing:.28em;font-size:14px;color:var(--fg);text-decoration:none;}
+  .p-back{color:var(--muted);font-size:13px;letter-spacing:.05em;text-decoration:none;transition:color .2s ease;}
+  .p-back:hover{color:var(--fg);}
+
+  .case-wrap{max-width:1200px;margin:0 auto;padding:64px 40px 90px;}
+
+  /* 元信息行 */
+  .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    color:var(--muted);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:44px;}
+  .meta b{color:var(--green);font-weight:600;}
+
+  /* 题头 */
+  .case-title{font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-bottom:16px;}
+  .case-sub{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:26px;}
+  .case-sub .sub-l{font-size:16px;font-weight:600;letter-spacing:.14em;}
+  .case-sub .sub-r{color:var(--muted);font-size:13px;letter-spacing:.04em;}
+  .case-sub .sub-r b{color:var(--green);font-weight:600;margin-right:8px;}
+  .case-desc{color:var(--muted);font-size:14px;line-height:1.95;max-width:680px;margin-bottom:56px;}
+
+  /* 主区：策略 + AFTER + BEFORE */
+  .hero{display:grid;grid-template-columns:1.1fr .9fr .45fr;gap:36px;align-items:start;}
+  .strategies{display:flex;flex-direction:column;gap:26px;padding-top:26px;}
+  .stra b{display:block;font-size:14px;font-weight:600;letter-spacing:.08em;margin-bottom:8px;}
+  .stra p{color:var(--muted);font-size:13px;line-height:1.9;}
+  .stra.c1 b{color:var(--mint);}
+  .stra.c2 b{color:var(--red);}
+  .stra.c3 b{color:var(--orange);}
+  .stra.c4 b{color:var(--green);}
+  .phone-after{display:flex;justify-content:center;}
+  .phone-after img{width:min(100%,340px);height:auto;display:block;}
+  .phone-before{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:60px;}
+  .phone-before img{width:100%;height:auto;display:block;}
+  .phone-tag{color:var(--muted);font-size:11px;letter-spacing:.3em;text-transform:uppercase;}
+  .phone-tag.on{color:var(--green);}
+
+  /* 通用分区 */
+  .sec{margin-top:96px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;flex-wrap:wrap;}
+  .sec-no{color:var(--green);font-size:12px;letter-spacing:.22em;font-weight:600;}
+  .sec-title{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;}
+  .sec-note{color:var(--muted);font-size:12px;margin-left:auto;letter-spacing:.04em;}
+
+  /* 挽留弹窗 */
+  .dialog{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;}
+  .dialog .shot{display:flex;justify-content:center;}
+  .dialog .shot img{width:min(100%,420px);height:auto;display:block;}
+  .dialog-text b.d-title{display:block;font-size:22px;font-weight:700;letter-spacing:.04em;margin-bottom:6px;}
+  .dialog-text i{display:block;color:var(--mint);font-size:13px;font-style:italic;letter-spacing:.2em;margin-bottom:20px;}
+  .dialog-text p{color:var(--muted);font-size:14px;line-height:1.95;margin-bottom:14px;}
+  .dialog-phone{display:flex;justify-content:center;margin-top:28px;}
+  .dialog-phone img{width:min(100%,320px);height:auto;display:block;}
+
+  /* 数据反馈 */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px;}
+  .stat{border:1px solid var(--line);background:rgba(255,255,255,.02);padding:30px 26px;}
+  .stat b{display:flex;align-items:baseline;gap:4px;font-size:40px;font-weight:800;color:var(--green);letter-spacing:-.01em;margin-bottom:10px;}
+  .stat b i{font-style:normal;font-size:18px;color:var(--mint);}
+  .stat span{color:var(--muted);font-size:12px;letter-spacing:.06em;}
+
+  /* footer */
+  .foot{
+    padding:60px 40px 70px;border-top:1px solid rgba(255,255,255,.06);
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;
+  }
+  .foot .fname{font-size:28px;font-weight:800;letter-spacing:-.01em;}
+  .foot .fcontact{color:var(--muted);font-size:14px;line-height:1.8;text-align:right;}
+  .foot .fcontact a{color:var(--green);text-decoration:none;}
+
+  @media (max-width:1100px){
+    .hero{grid-template-columns:1fr 1fr;}
+    .strategies{grid-column:1 / -1;order:3;display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding-top:0;}
+    .case-title{font-size:44px;}
+  }
+  @media (max-width:900px){
+    .p-top{padding:20px 24px;}
+    .case-wrap{padding:44px 24px 70px;}
+    .case-title{font-size:36px;}
+    .dialog{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .case-title{font-size:30px;}
+    .hero{grid-template-columns:1fr;gap:28px;}
+    .phone-before{padding-top:0;}
+    .strategies{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body data-page-node-id="TbFHfJgbpITpqEEqgv6hj1">
+
+  <header class="p-top" data-page-node-id="5plEaHabuvOV8OESHmjQzA">
+    <a class="p-brand" href="index.html" data-page-node-id="PP2EPSSDS6hahh2cvQQ95H">FI FI</a>
+    <a class="p-back" href="index.html" data-page-node-id="Wv57HKXDXi6Oc7eeDwco5J">← 返回作品集</a>
+  </header>
+
+  <main class="case-wrap" data-page-node-id="AGmUeiTJF5EOpwfJJxqDqz">
+
+    <div class="meta" data-page-node-id="y31tpbvveGrncoClkyGDpQ">
+      <span data-page-node-id="2nUOaqojjRIMWFZg1bO2nb"><b data-page-node-id="BXMgAL8c6fHXWTMY3MMJad">FI FI</b> · 个人中心改版</span>
+      <span data-page-node-id="tyvnV82ue8ITRsiA1fxH79">UX / VISUAL</span>
+      <span data-page-node-id="HOqNgkFIVXTKAo4cIRmoyI">Project Reconstruction</span>
+    </div>
+
+    <h1 class="case-title" data-page-node-id="qngP27Bki6xcLGALqzO8hU">Personal Center.</h1>
+    <div class="case-sub" data-page-node-id="BAvJ4y5oBFEiV6UrGbavjN">
+      <span class="sub-l" data-page-node-id="JLGALriMp32SxsjZQUsAmS">会员套餐精简展示页</span>
+      <span class="sub-r" data-page-node-id="t8EIgqE1lpt0mRn56ueuiE"><b data-page-node-id="dP0a0jyuFtQKTsjSBk6E1D">13.</b>「信息分层下的会员转化路径简化设计」</span>
+    </div>
+    <p class="case-desc" data-page-node-id="UDL8xAs2pymf0j2MRxFMFP">
+      用户反馈套餐信息层级复杂、档位对比不够轻松，核心优惠与权益内容深浅不一，支付引导的注意力被分散，导致转化效率存在折损。本次改版围绕信息分层与决策成本两条主线，对会员套餐展示页做系统性精简重构。
+    </p>
+
+    <div class="hero" data-page-node-id="NVRk4GekHdI4tlCaGzpzo9">
+      <div class="strategies" data-page-node-id="pVnZdFj9mFYD1kwyfltt0y">
+        <div class="stra c1" data-page-node-id="SzC3aZB18f0cojQi6IoFXJ">
+          <b data-page-node-id="xGBuwtJX3qmntB8zGlwn2Y">策略一 · 信息层级</b>
+          <p data-page-node-id="bfKzJQ2t1fliGg46bpIQ0p">将会员套餐与核心卖点前置强调，弱化次要干扰；权益模块分区呈现，降低新老版权益的混淆，减少决策噪音，让关键信息一眼可达。</p>
+        </div>
+        <div class="stra c2" data-page-node-id="yTAosXJm3XnTDbzXamspQo">
+          <b data-page-node-id="LKXnnsnML0W078q7m44mS8">策略二 · 简化决策成本</b>
+          <p data-page-node-id="lmt30UsblRVVLKqiXQpcbe">主推永久会员卡做锚点定价（约 ¥0.1/天），先塑造低价优质的感知，引导用户先建立价值心智，再进行档位对比决策。</p>
+        </div>
+        <div class="stra c3" data-page-node-id="Q9as6Dnew7FmeTprykLba5">
+          <b data-page-node-id="lU7zlAXICUEIg4BN5aKyxK">策略三 · 转化动作外置可视</b>
+          <p data-page-node-id="yF2p4CDjWRqOcm8ZlyK1o2">关键决策项前置突出价格与优惠，付费类型与限时权益直接对比可视，缩短决策路径，减少无效跳出操作。</p>
+        </div>
+        <div class="stra c4" data-page-node-id="CgyhHCffKJUeJG7QWVdcV6">
+          <b data-page-node-id="3QdQ5xiR5AbG4XMDpXXOkq">策略四 · 复杂结构化</b>
+          <p data-page-node-id="Qn86HCBEeaiSVSuVG7htCD">总览拆解、层级梳理：标签权益与 IP 形象统一强弱，模块化卡片承载通用 / 专属能力分类，支撑分层管理与展示，提升点击与转化表现。</p>
+        </div>
+      </div>
+      <div class="phone-after" data-page-node-id="NTjOcZ8HV3YEccnLUhNhJS">
+        <img src="images/case-01/after.jpg" alt="AFTER · 改版后会员套餐页" loading="lazy" data-page-node-id="SIGzCKfmHxSNSJHhmm2H39" />
+      </div>
+      <div class="phone-before" data-page-node-id="jnCBUW27GVXpfOevAn5rW3">
+        <img src="images/case-01/before.jpg" alt="BEFORE · 改版前会员套餐页" loading="lazy" data-page-node-id="m2u3km7aV4sKQCEJCJR3Bw" />
+      </div>
+    </div>
+
+    <section class="sec" data-page-node-id="Re67cbvxQmm3LZteomLkQE">
+      <div class="sec-head" data-page-node-id="7CE63EIV2nB8T9jFapT5ke">
+        <span class="sec-no" data-page-node-id="7lWzI6U4jlWorCUKzPso5f">02</span>
+        <span class="sec-title" data-page-node-id="OJExaGoL9XpygK8EicAB38">挽留弹窗</span>
+        <span class="sec-note" data-page-node-id="gH5yQdBlHSIBZLrB0NACpc">Retention Dialog</span>
+      </div>
+      <div class="dialog" data-page-node-id="DpIZTgMAagCJzuFSCnrThy">
+        <div class="shot" data-page-node-id="7eBcvGkYurJjLwYGm0H6yg">
+          <img src="images/case-01/main-shot.jpg" alt="改版后页面效果" loading="lazy" data-page-node-id="hZns1widOCbiK3QGdLxKtW" />
+        </div>
+        <div class="dialog-text" data-page-node-id="7JLbDbLhpsvzHsaUOsxBHp">
+          <b class="d-title" data-page-node-id="GnVAsBbykEjG1nRQcZ7OZF">「挽留弹窗」</b>
+          <i data-page-node-id="4K5A8LNoMcueWwVqO5vEIK">Retention Popup</i>
+          <p data-page-node-id="QxZ4hYiS8WQqvgrDI0eXbv">以「限时特价」为核心心智，融入品牌 IP 与爱心元素，用价格锚点变化与动效倒计时强化紧迫感。</p>
+          <p data-page-node-id="198ZlIQATp4gzFp4ppBIkZ">内容突出优惠梯度的可得性与极日优价（¥0.1/天），在流失临界点弹出，逐步强化优惠信息与紧迫情绪。</p>
+          <p data-page-node-id="r3jVSl3GYR37qkk2ef6ZmD">交互上以动效弹窗增强记忆点与黏性，针对性触达高流失风险用户，完成临门一脚的转化承接。</p>
+          <div class="dialog-phone" data-page-node-id="aNsz1ZzIengZZeK51m5KCf">
+            <img src="images/case-01/dialog-dark.jpg" alt="挽留弹窗 · 专属福利领取" loading="lazy" data-page-node-id="WY2IyW1bCCSbEEsMFBAKEU" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" data-page-node-id="VHlxfCvLFM5UUtw96afjLE">
+      <div class="sec-head" data-page-node-id="F6rFOug7TPtTzR7gkB94h4">
+        <span class="sec-no" data-page-node-id="HAmdOlTkp90OQ14h9r6ojn">03</span>
+        <span class="sec-title" data-page-node-id="HZKVQJXgnAC5ZuPNiET7hw">数据反馈</span>
+        <span class="sec-note" data-page-node-id="tWfGMLVz3N0PhdDfaiWGBk">Data Feedback</span>
+      </div>
+      <div class="stats" data-page-node-id="Jy5xrw2iTd6o7Qgstw5dAz">
+        <div class="stat" data-page-node-id="D5Tb574BtEcOnscq2nEKcv"><b data-page-node-id="91WjGoKxFOAgRkq0fFBOJe">89.3<i data-page-node-id="zkRO1AKFJKPWZplpaDJ5VB">%</i></b><span data-page-node-id="xS4zzXxiSUCj0UElVNf35b">会员套餐点击率</span></div>
+        <div class="stat" data-page-node-id="HyYEXu3PQakgWYqriLxuZd"><b data-page-node-id="v4TeEW88cFfrP8EO2pZJVR">7.5<i data-page-node-id="eo6gK4V5lhMqvLuqSKI1NB">%</i></b><span data-page-node-id="jSFJk2ntKv1NutwJSDmJxc">页面停留时长提升</span></div>
+        <div class="stat" data-page-node-id="D89wUPHXXRunmPo81iep4i"><b data-page-node-id="gTx5HDeN32NySfR5weCKJm">28.2<i data-page-node-id="i34YRSWNORYBHo9Bb506vh">%</i></b><span data-page-node-id="SBPxoEPcbtGBUELIpzADLg">付费转化率提升</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot" data-page-node-id="GuEqiv8XcmYh1A2lXwTA3x">
+    <div class="fname" data-page-node-id="UIts3D1Bnvh7rgSbehiwrj">Fi Fi</div>
+    <div class="fcontact" data-page-node-id="Jphklt4VxfDHWYKATaC8LO">
+      视觉设计师 / 品牌 &amp; 数字体验<br data-page-node-id="gRt0fZVCAt82TR2pdmz4Hx"/>
+      电话 +86 138-0000-0000<br data-page-node-id="ONZOIaCDjB4acMNOit3cZR"/>
+      邮箱 <a href="mailto:hi@fifi.design" data-page-node-id="HjpwMvj7exYo5wKyyOE2X7">hi@fifi.design</a>
+    </div>
+  </footer>
+
+</body>
+</html>
